@@ -28,3 +28,7 @@ htmlcov/
 
 # Environment variables
 .env
+
+# Logs
+logs/
+*.log

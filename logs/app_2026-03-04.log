@@ -1,0 +1,813 @@
+2026-03-04 15:03:30 | INFO     | uvicorn.server:_serve:92 - Started server process [9229]
+2026-03-04 15:03:30 | INFO     | uvicorn.lifespan.on:startup:48 - Waiting for application startup.
+2026-03-04 15:03:30 | INFO     | uvicorn.lifespan.on:startup:62 - Application startup complete.
+2026-03-04 15:03:34 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:64043 - "GET /docs HTTP/1.1" 200
+2026-03-04 15:03:35 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:64043 - "GET /openapi.json HTTP/1.1" 200
+2026-03-04 15:03:42 | DEBUG    | server.deps.auth_deps:get_current_user:52 - Access token is invalid, attempting refresh: Signature has expired
+2026-03-04 15:03:42 | DEBUG    | server.deps.auth_deps:get_current_user:59 - Refresh token is valid: jti='7122f3b5-cc70-42d0-984d-8e8fc14f1bfa' iss=None sub='24' aud=None exp=datetime.datetime(2026, 3, 16, 15, 24, 36, 961954, tzinfo=TzInfo(0)) nbf=None iat=1771946676 type='refresh' csrf='' scopes=None fresh=False
+2026-03-04 15:03:42 | DEBUG    | server.deps.auth_deps:get_current_user:61 - Generated new access token
+2026-03-04 15:03:42 | DEBUG    | server.deps.auth_deps:get_current_user:68 - Cookies set
+2026-03-04 15:03:42 | DEBUG    | server.app.api.v1.users:update_user:25 - Updating user 24
+2026-03-04 15:03:42 | DEBUG    | server.app.api.v1.users:update_user:26 - Received user_data model: {'username': 'string', 'email': 'user@example.com', 'password': 'string', 'is_deleted': True}
+2026-03-04 15:03:42 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:64044 - "PATCH /api/v1/users/me HTTP/1.1" 500
+2026-03-04 15:03:42 | ERROR    | uvicorn.protocols.http.h11_impl:run_asgi:415 - Exception in ASGI application
+
+Traceback (most recent call last):
+
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/server/db/sessions.py", line 20, in get_db
+    yield session
+          └ <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x10964a900>
+
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 116, in app
+    response = await f(request)
+                     │ └ <starlette.requests.Request object at 0x1096a3890>
+                     └ <function get_request_handler.<locals>.app at 0x1096ca200>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 670, in app
+    raw_response = await run_endpoint_function(
+                         └ <function run_endpoint_function at 0x107734c20>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 324, in run_endpoint_function
+    return await dependant.call(**values)
+                 │         │      └ {'db': <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x10964a900>, 'jwt_decoded': {'valid': True, 'user_id': '24', '...
+                 │         └ <function update_user at 0x1096c9080>
+                 └ Dependant(path_params=[], query_params=[], header_params=[], cookie_params=[], body_params=[ModelField(field_info=Body(Pydant...
+
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/server/app/api/v1/users.py", line 28, in update_user
+    update_data = user_data.model_dump(exclude_unset=True, exclude_none="yes")
+                  │         └ <function BaseModel.model_dump at 0x106f65080>
+                  └ UpdateUser(username='string', email='user@example.com', password='string', is_deleted=True)
+
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/pydantic/main.py", line 464, in model_dump
+    return self.__pydantic_serializer__.to_python(
+           │    │                       └ <method 'to_python' of 'pydantic_core._pydantic_core.SchemaSerializer' objects>
+           │    └ SchemaSerializer(serializer=Model(
+           │          ModelSerializer {
+           │              class: Py(
+           │                  0x000000095d84ac10,
+           │              ),
+           │            ...
+           └ UpdateUser(username='string', email='user@example.com', password='string', is_deleted=True)
+
+TypeError: argument 'exclude_none': 'str' object cannot be converted to 'PyBool'
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               │     │   └ 4
+               │     └ 7
+               └ <function _main at 0x101393060>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+           │    │          └ 4
+           │    └ <function BaseProcess._bootstrap at 0x1008354e0>
+           └ <SpawnProcess name='SpawnProcess-2' parent=9192 started>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    │    └ <function BaseProcess.run at 0x100834a40>
+    └ <SpawnProcess name='SpawnProcess-2' parent=9192 started>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {'config': <uvicorn.config.Config object at 0x100807230>, 'target': <bound method Server.run of <uvicorn.server.Server object...
+    │    │        │    │        └ <SpawnProcess name='SpawnProcess-2' parent=9192 started>
+    │    │        │    └ ()
+    │    │        └ <SpawnProcess name='SpawnProcess-2' parent=9192 started>
+    │    └ <function subprocess_started at 0x1018d4680>
+    └ <SpawnProcess name='SpawnProcess-2' parent=9192 started>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/uvicorn/_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    │              └ [<socket.socket fd=3, family=2, type=1, proto=0, laddr=('0.0.0.0', 8080)>]
+    └ <bound method Server.run of <uvicorn.server.Server object at 0x1018534d0>>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/uvicorn/server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+           │           │    │             │                      │    │      └ <function Config.get_loop_factory at 0x10186e480>
+           │           │    │             │                      │    └ <uvicorn.config.Config object at 0x100807230>
+           │           │    │             │                      └ <uvicorn.server.Server object at 0x1018534d0>
+           │           │    │             └ [<socket.socket fd=3, family=2, type=1, proto=0, laddr=('0.0.0.0', 8080)>]
+           │           │    └ <function Server.serve at 0x1018cb560>
+           │           └ <uvicorn.server.Server object at 0x1018534d0>
+           └ <function run at 0x1013f16c0>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           │      │   └ <coroutine object Server.serve at 0x10073f680>
+           │      └ <function Runner.run at 0x101648b80>
+           └ <asyncio.runners.Runner object at 0x101853cb0>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<Server.serve() running at /Users/myroslavrepin/Documents/Development/Projects/polly/.venv/l...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x101646480>
+           │    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x101853cb0>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/base_events.py", line 712, in run_until_complete
+    self.run_forever()
+    │    └ <function BaseEventLoop.run_forever at 0x1016463e0>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/base_events.py", line 683, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x101648220>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/base_events.py", line 2050, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x1015cce00>
+    └ <Handle Task.task_wakeup()>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle Task.task_wakeup()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle Task.task_wakeup()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle Task.task_wakeup()>
+> File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/uvicorn/protocols/http/h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+                   └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x1019463c0>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+                 │    │   │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+                 │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+                 │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+                 │    └ <fastapi.applications.FastAPI object at 0x101853b60>
+                 └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x1019463c0>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+                           │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+                           │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+                           └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x10964a120>
+          └ <fastapi.applications.FastAPI object at 0x101853b60>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+          │    │   │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x1096cb880>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <starlette.middleware.cors.CORSMiddleware object at 0x109649fd0>
+          └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x10964a120>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/middleware/cors.py", line 95, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+          │    │               │      │        │                     └ Headers({'host': 'localhost:8080', 'connection': 'keep-alive', 'content-length': '103', 'sec-ch-ua-platform': '"macOS"', 'use...
+          │    │               │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x1096cb880>
+          │    │               │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+          │    │               └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <function CORSMiddleware.simple_response at 0x107b5f560>
+          └ <starlette.middleware.cors.CORSMiddleware object at 0x109649fd0>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/middleware/cors.py", line 153, in simple_response
+    await self.app(scope, receive, send)
+          │    │   │      │        └ functools.partial(<bound method CORSMiddleware.send of <starlette.middleware.cors.CORSMiddleware object at 0x109649fd0>>, sen...
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x109649e80>
+          └ <starlette.middleware.cors.CORSMiddleware object at 0x109649fd0>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+          │                            │    │    │     │      │        └ functools.partial(<bound method CORSMiddleware.send of <starlette.middleware.cors.CORSMiddleware object at 0x109649fd0>>, sen...
+          │                            │    │    │     │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+          │                            │    │    │     └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │                            │    │    └ <starlette.requests.Request object at 0x1096762c0>
+          │                            │    └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x109649d30>
+          │                            └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x109649e80>
+          └ <function wrap_app_handling_exceptions at 0x107710f40>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x1096cb7e0>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x109649d30>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x1096cb7e0>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <fastapi.routing.APIRouter object at 0x1096a2450>
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x109649d30>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x1096cb7e0>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <bound method Router.app of <fastapi.routing.APIRouter object at 0x1096a2450>>
+          └ <fastapi.routing.APIRouter object at 0x1096a2450>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+          │     │      │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x1096cb7e0>
+          │     │      │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+          │     │      └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │     └ <function Route.handle at 0x107712840>
+          └ APIRoute(path='/api/v1/users/me', name='update_user', methods=['PATCH'])
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x1096cb7e0>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <function request_response.<locals>.app at 0x1096ca2a0>
+          └ APIRoute(path='/api/v1/users/me', name='update_user', methods=['PATCH'])
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+          │                            │    │        │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x1096cb7e0>
+          │                            │    │        │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+          │                            │    │        └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │                            │    └ <starlette.requests.Request object at 0x1096a3890>
+          │                            └ <function request_response.<locals>.app.<locals>.app at 0x1096cb920>
+          └ <function wrap_app_handling_exceptions at 0x107710f40>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x1096cb600>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x1096eec10>>
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          └ <function request_response.<locals>.app.<locals>.app at 0x1096cb920>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 112, in app
+    async with AsyncExitStack() as request_stack:
+               │                   └ <contextlib.AsyncExitStack object at 0x1096769e0>
+               └ <class 'contextlib.AsyncExitStack'>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/contextlib.py", line 768, in __aexit__
+    raise exc
+          └ ValueError("the greenlet library is required to use this function. No module named 'greenlet'")
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/contextlib.py", line 751, in __aexit__
+    cb_suppress = await cb(*exc_details)
+                        │   └ (<class 'TypeError'>, TypeError("argument 'exclude_none': 'str' object cannot be converted to 'PyBool'"), <traceback object a...
+                        └ <bound method _AsyncGeneratorContextManager.__aexit__ of <contextlib._AsyncGeneratorContextManager object at 0x109676c40>>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/contextlib.py", line 235, in __aexit__
+    await self.gen.athrow(value)
+          │    │   │      └ TypeError("argument 'exclude_none': 'str' object cannot be converted to 'PyBool'")
+          │    │   └ <method 'athrow' of 'async_generator' objects>
+          │    └ <async_generator object get_db at 0x1096f1000>
+          └ <contextlib._AsyncGeneratorContextManager object at 0x109676c40>
+
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/server/db/sessions.py", line 19, in get_db
+    async with AsyncSessionLocal() as session:
+               │                      └ <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x10964a900>
+               └ async_sessionmaker(class_='AsyncSession', autocommit=False, bind=<sqlalchemy.ext.asyncio.engine.AsyncEngine object at 0x1086f...
+
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/sqlalchemy/ext/asyncio/session.py", line 1071, in __aexit__
+    await asyncio.shield(task)
+          │       │      └ <Task finished name='Task-8' coro=<AsyncSession.close() done, defined at /Users/myroslavrepin/Documents/Development/Projects/...
+          │       └ <function shield at 0x10163aca0>
+          └ <module 'asyncio' from '/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/...
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/sqlalchemy/ext/asyncio/session.py", line 1016, in close
+    await greenlet_spawn(self.sync_session.close)
+          │              │    │            └ <function Session.close at 0x10861ccc0>
+          │              │    └ <sqlalchemy.orm.session.Session object at 0x10964ae40>
+          │              └ <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x10964a900>
+          └ <function greenlet_spawn at 0x107d300e0>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/sqlalchemy/util/concurrency.py", line 101, in greenlet_spawn
+    _not_implemented()
+    └ <function _not_implemented at 0x107d2fb00>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/sqlalchemy/util/concurrency.py", line 81, in _not_implemented
+    raise ValueError(
+
+ValueError: the greenlet library is required to use this function. No module named 'greenlet'
+2026-03-04 15:03:57 | INFO     | uvicorn.server:shutdown:272 - Shutting down
+2026-03-04 15:03:57 | INFO     | uvicorn.lifespan.on:shutdown:67 - Waiting for application shutdown.
+2026-03-04 15:03:57 | INFO     | uvicorn.lifespan.on:shutdown:76 - Application shutdown complete.
+2026-03-04 15:03:57 | INFO     | uvicorn.server:_serve:102 - Finished server process [9229]
+2026-03-04 15:04:05 | INFO     | uvicorn.server:_serve:92 - Started server process [9272]
+2026-03-04 15:04:05 | INFO     | uvicorn.lifespan.on:startup:48 - Waiting for application startup.
+2026-03-04 15:04:05 | INFO     | uvicorn.lifespan.on:startup:62 - Application startup complete.
+2026-03-04 15:04:05 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:64064 - "GET /docs HTTP/1.1" 200
+2026-03-04 15:04:05 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:64064 - "GET /openapi.json HTTP/1.1" 200
+2026-03-04 15:04:12 | DEBUG    | server.deps.auth_deps:get_current_user:52 - Access token is invalid, attempting refresh: Signature has expired
+2026-03-04 15:04:12 | DEBUG    | server.deps.auth_deps:get_current_user:59 - Refresh token is valid: jti='7122f3b5-cc70-42d0-984d-8e8fc14f1bfa' iss=None sub='24' aud=None exp=datetime.datetime(2026, 3, 16, 15, 24, 36, 961954, tzinfo=TzInfo(0)) nbf=None iat=1771946676 type='refresh' csrf='' scopes=None fresh=False
+2026-03-04 15:04:12 | DEBUG    | server.deps.auth_deps:get_current_user:61 - Generated new access token
+2026-03-04 15:04:12 | DEBUG    | server.deps.auth_deps:get_current_user:68 - Cookies set
+2026-03-04 15:04:12 | DEBUG    | server.app.api.v1.users:update_user:25 - Updating user 24
+2026-03-04 15:04:12 | DEBUG    | server.app.api.v1.users:update_user:26 - Received user_data model: {'username': 'string', 'email': 'user@example.com', 'password': 'string', 'is_deleted': True}
+2026-03-04 15:04:12 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:64065 - "PATCH /api/v1/users/me HTTP/1.1" 500
+2026-03-04 15:04:12 | ERROR    | uvicorn.protocols.http.h11_impl:run_asgi:415 - Exception in ASGI application
+
+Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               │     │   └ 4
+               │     └ 7
+               └ <function _main at 0x104f93060>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+           │    │          └ 4
+           │    └ <function BaseProcess._bootstrap at 0x104e8d4e0>
+           └ <SpawnProcess name='SpawnProcess-1' parent=9270 started>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    │    └ <function BaseProcess.run at 0x104e8ca40>
+    └ <SpawnProcess name='SpawnProcess-1' parent=9270 started>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {'config': <uvicorn.config.Config object at 0x104e5f230>, 'target': <bound method Server.run of <uvicorn.server.Server object...
+    │    │        │    │        └ <SpawnProcess name='SpawnProcess-1' parent=9270 started>
+    │    │        │    └ ()
+    │    │        └ <SpawnProcess name='SpawnProcess-1' parent=9270 started>
+    │    └ <function subprocess_started at 0x1054d4680>
+    └ <SpawnProcess name='SpawnProcess-1' parent=9270 started>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/uvicorn/_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    │              └ [<socket.socket fd=3, family=2, type=1, proto=0, laddr=('0.0.0.0', 8080)>]
+    └ <bound method Server.run of <uvicorn.server.Server object at 0x1054534d0>>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/uvicorn/server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+           │           │    │             │                      │    │      └ <function Config.get_loop_factory at 0x10546e480>
+           │           │    │             │                      │    └ <uvicorn.config.Config object at 0x104e5f230>
+           │           │    │             │                      └ <uvicorn.server.Server object at 0x1054534d0>
+           │           │    │             └ [<socket.socket fd=3, family=2, type=1, proto=0, laddr=('0.0.0.0', 8080)>]
+           │           │    └ <function Server.serve at 0x1054cb560>
+           │           └ <uvicorn.server.Server object at 0x1054534d0>
+           └ <function run at 0x104ff16c0>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           │      │   └ <coroutine object Server.serve at 0x1044b3680>
+           │      └ <function Runner.run at 0x105248b80>
+           └ <asyncio.runners.Runner object at 0x105453cb0>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<Server.serve() running at /Users/myroslavrepin/Documents/Development/Projects/polly/.venv/l...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x105246480>
+           │    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x105453cb0>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/base_events.py", line 712, in run_until_complete
+    self.run_forever()
+    │    └ <function BaseEventLoop.run_forever at 0x1052463e0>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/base_events.py", line 683, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x105248220>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/base_events.py", line 2050, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x1051cce00>
+    └ <Handle Task.task_wakeup()>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle Task.task_wakeup()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle Task.task_wakeup()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle Task.task_wakeup()>
+> File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/uvicorn/protocols/http/h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+                   └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x105546270>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+                 │    │   │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+                 │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+                 │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+                 │    └ <fastapi.applications.FastAPI object at 0x105453b60>
+                 └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x105546270>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+                           │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+                           │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+                           └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x10d346120>
+          └ <fastapi.applications.FastAPI object at 0x105453b60>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+          │    │   │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x10d203060>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <starlette.middleware.cors.CORSMiddleware object at 0x10d345fd0>
+          └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x10d346120>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/middleware/cors.py", line 95, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+          │    │               │      │        │                     └ Headers({'host': 'localhost:8080', 'connection': 'keep-alive', 'content-length': '103', 'sec-ch-ua-platform': '"macOS"', 'use...
+          │    │               │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x10d203060>
+          │    │               │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+          │    │               └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <function CORSMiddleware.simple_response at 0x10b757560>
+          └ <starlette.middleware.cors.CORSMiddleware object at 0x10d345fd0>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/middleware/cors.py", line 153, in simple_response
+    await self.app(scope, receive, send)
+          │    │   │      │        └ functools.partial(<bound method CORSMiddleware.send of <starlette.middleware.cors.CORSMiddleware object at 0x10d345fd0>>, sen...
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x10d345e80>
+          └ <starlette.middleware.cors.CORSMiddleware object at 0x10d345fd0>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+          │                            │    │    │     │      │        └ functools.partial(<bound method CORSMiddleware.send of <starlette.middleware.cors.CORSMiddleware object at 0x10d345fd0>>, sen...
+          │                            │    │    │     │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+          │                            │    │    │     └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │                            │    │    └ <starlette.requests.Request object at 0x10d3762c0>
+          │                            │    └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x10d345d30>
+          │                            └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x10d345e80>
+          └ <function wrap_app_handling_exceptions at 0x10b308f40>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x10d3bbb00>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x10d345d30>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x10d3bbb00>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <fastapi.routing.APIRouter object at 0x10d3a2690>
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x10d345d30>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x10d3bbb00>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <bound method Router.app of <fastapi.routing.APIRouter object at 0x10d3a2690>>
+          └ <fastapi.routing.APIRouter object at 0x10d3a2690>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+          │     │      │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x10d3bbb00>
+          │     │      │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+          │     │      └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │     └ <function Route.handle at 0x10b30a840>
+          └ APIRoute(path='/api/v1/users/me', name='update_user', methods=['PATCH'])
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x10d3bbb00>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <function request_response.<locals>.app at 0x10d3ba8e0>
+          └ APIRoute(path='/api/v1/users/me', name='update_user', methods=['PATCH'])
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+          │                            │    │        │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x10d3bbb00>
+          │                            │    │        │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+          │                            │    │        └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │                            │    └ <starlette.requests.Request object at 0x10d3a3ad0>
+          │                            └ <function request_response.<locals>.app.<locals>.app at 0x10d3bbc40>
+          └ <function wrap_app_handling_exceptions at 0x10b308f40>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x10d3bb7e0>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x10d3eee90>>
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          └ <function request_response.<locals>.app.<locals>.app at 0x10d3bbc40>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 116, in app
+    response = await f(request)
+                     │ └ <starlette.requests.Request object at 0x10d3a3ad0>
+                     └ <function get_request_handler.<locals>.app at 0x10d3ba840>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 670, in app
+    raw_response = await run_endpoint_function(
+                         └ <function run_endpoint_function at 0x10b32cc20>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 324, in run_endpoint_function
+    return await dependant.call(**values)
+                 │         │      └ {'db': <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x10d346900>, 'jwt_decoded': {'valid': True, 'user_id': '24', '...
+                 │         └ <function update_user at 0x10d3b96c0>
+                 └ Dependant(path_params=[], query_params=[], header_params=[], cookie_params=[], body_params=[ModelField(field_info=Body(Pydant...
+
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/server/app/api/v1/users.py", line 28, in update_user
+    update_data = user_data.model_dump(exclude_unset=True, exclude_none="yes")
+                  │         └ <function BaseModel.model_dump at 0x10ab5d080>
+                  └ UpdateUser(username='string', email='user@example.com', password='string', is_deleted=True)
+
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/pydantic/main.py", line 464, in model_dump
+    return self.__pydantic_serializer__.to_python(
+           │    │                       └ <method 'to_python' of 'pydantic_core._pydantic_core.SchemaSerializer' objects>
+           │    └ SchemaSerializer(serializer=Model(
+           │          ModelSerializer {
+           │              class: Py(
+           │                  0x0000000bd43f3c10,
+           │              ),
+           │            ...
+           └ UpdateUser(username='string', email='user@example.com', password='string', is_deleted=True)
+
+TypeError: argument 'exclude_none': 'str' object cannot be converted to 'PyBool'
+2026-03-04 15:04:31 | INFO     | uvicorn.server:shutdown:272 - Shutting down
+2026-03-04 15:04:31 | INFO     | uvicorn.lifespan.on:shutdown:67 - Waiting for application shutdown.
+2026-03-04 15:04:31 | INFO     | uvicorn.lifespan.on:shutdown:76 - Application shutdown complete.
+2026-03-04 15:04:31 | INFO     | uvicorn.server:_serve:102 - Finished server process [9272]
+2026-03-04 16:42:40 | INFO     | uvicorn.server:_serve:92 - Started server process [10363]
+2026-03-04 16:42:40 | INFO     | uvicorn.lifespan.on:startup:48 - Waiting for application startup.
+2026-03-04 16:42:40 | INFO     | uvicorn.lifespan.on:startup:62 - Application startup complete.
+2026-03-04 16:46:16 | INFO     | uvicorn.server:shutdown:272 - Shutting down
+2026-03-04 16:46:16 | INFO     | uvicorn.lifespan.on:shutdown:67 - Waiting for application shutdown.
+2026-03-04 16:46:16 | INFO     | uvicorn.lifespan.on:shutdown:76 - Application shutdown complete.
+2026-03-04 16:46:16 | INFO     | uvicorn.server:_serve:102 - Finished server process [10363]
+2026-03-04 16:46:16 | INFO     | uvicorn.server:_serve:92 - Started server process [10483]
+2026-03-04 16:46:16 | INFO     | uvicorn.lifespan.on:startup:48 - Waiting for application startup.
+2026-03-04 16:46:16 | INFO     | uvicorn.lifespan.on:startup:62 - Application startup complete.
+2026-03-04 16:48:09 | INFO     | uvicorn.server:shutdown:272 - Shutting down
+2026-03-04 16:48:09 | INFO     | uvicorn.lifespan.on:shutdown:67 - Waiting for application shutdown.
+2026-03-04 16:48:09 | INFO     | uvicorn.lifespan.on:shutdown:76 - Application shutdown complete.
+2026-03-04 16:48:09 | INFO     | uvicorn.server:_serve:102 - Finished server process [10483]
+2026-03-04 16:48:10 | INFO     | uvicorn.server:_serve:92 - Started server process [11101]
+2026-03-04 16:48:10 | INFO     | uvicorn.lifespan.on:startup:48 - Waiting for application startup.
+2026-03-04 16:48:10 | INFO     | uvicorn.lifespan.on:startup:62 - Application startup complete.
+2026-03-04 16:49:59 | INFO     | uvicorn.server:shutdown:272 - Shutting down
+2026-03-04 16:49:59 | INFO     | uvicorn.lifespan.on:shutdown:67 - Waiting for application shutdown.
+2026-03-04 16:49:59 | INFO     | uvicorn.lifespan.on:shutdown:76 - Application shutdown complete.
+2026-03-04 16:49:59 | INFO     | uvicorn.server:_serve:102 - Finished server process [11101]
+2026-03-04 16:50:00 | INFO     | uvicorn.server:_serve:92 - Started server process [11240]
+2026-03-04 16:50:00 | INFO     | uvicorn.lifespan.on:startup:48 - Waiting for application startup.
+2026-03-04 16:50:00 | INFO     | uvicorn.lifespan.on:startup:62 - Application startup complete.
+2026-03-04 16:55:03 | INFO     | uvicorn.server:shutdown:272 - Shutting down
+2026-03-04 16:55:03 | INFO     | uvicorn.lifespan.on:shutdown:67 - Waiting for application shutdown.
+2026-03-04 16:55:03 | INFO     | uvicorn.lifespan.on:shutdown:76 - Application shutdown complete.
+2026-03-04 16:55:03 | INFO     | uvicorn.server:_serve:102 - Finished server process [11240]
+2026-03-04 16:55:04 | INFO     | uvicorn.server:_serve:92 - Started server process [12466]
+2026-03-04 16:55:04 | INFO     | uvicorn.lifespan.on:startup:48 - Waiting for application startup.
+2026-03-04 16:55:04 | INFO     | uvicorn.lifespan.on:startup:62 - Application startup complete.
+2026-03-04 17:18:11 | INFO     | uvicorn.server:shutdown:272 - Shutting down
+2026-03-04 17:18:11 | INFO     | uvicorn.lifespan.on:shutdown:67 - Waiting for application shutdown.
+2026-03-04 17:18:11 | INFO     | uvicorn.lifespan.on:shutdown:76 - Application shutdown complete.
+2026-03-04 17:18:11 | INFO     | uvicorn.server:_serve:102 - Finished server process [12466]
+2026-03-04 17:18:12 | INFO     | uvicorn.server:_serve:92 - Started server process [13238]
+2026-03-04 17:18:12 | INFO     | uvicorn.lifespan.on:startup:48 - Waiting for application startup.
+2026-03-04 17:18:12 | INFO     | uvicorn.lifespan.on:startup:62 - Application startup complete.
+2026-03-04 17:31:49 | DEBUG    | passlib.utils.compat:__getattr__:449 - loaded lazy attr 'SafeConfigParser': <class 'configparser.ConfigParser'>
+2026-03-04 17:31:49 | DEBUG    | passlib.utils.compat:__getattr__:449 - loaded lazy attr 'NativeStringIO': <class '_io.StringIO'>
+2026-03-04 17:31:49 | DEBUG    | passlib.utils.compat:__getattr__:449 - loaded lazy attr 'BytesIO': <class '_io.BytesIO'>
+2026-03-04 17:31:49 | ERROR    | server.app.api.v1.auth:signup_api:67 - Signup failed: argon2: no backends available -- recommend you install one (e.g. 'pip install argon2_cffi')
+2026-03-04 17:31:49 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:50019 - "POST /api/v1/auth/signup HTTP/1.1" 500
+2026-03-04 17:32:17 | INFO     | uvicorn.server:shutdown:272 - Shutting down
+2026-03-04 17:32:17 | INFO     | uvicorn.lifespan.on:shutdown:67 - Waiting for application shutdown.
+2026-03-04 17:32:17 | INFO     | uvicorn.lifespan.on:shutdown:76 - Application shutdown complete.
+2026-03-04 17:32:17 | INFO     | uvicorn.server:_serve:102 - Finished server process [13238]
+2026-03-04 17:32:19 | INFO     | uvicorn.server:_serve:92 - Started server process [13688]
+2026-03-04 17:32:19 | INFO     | uvicorn.lifespan.on:startup:48 - Waiting for application startup.
+2026-03-04 17:32:19 | INFO     | uvicorn.lifespan.on:startup:62 - Application startup complete.
+2026-03-04 17:32:30 | DEBUG    | passlib.utils.compat:__getattr__:449 - loaded lazy attr 'SafeConfigParser': <class 'configparser.ConfigParser'>
+2026-03-04 17:32:30 | DEBUG    | passlib.utils.compat:__getattr__:449 - loaded lazy attr 'NativeStringIO': <class '_io.StringIO'>
+2026-03-04 17:32:30 | DEBUG    | passlib.utils.compat:__getattr__:449 - loaded lazy attr 'BytesIO': <class '_io.BytesIO'>
+2026-03-04 17:32:30 | DEBUG    | passlib.handlers.argon2:_load_backend_mixin:715 - detected 'argon2_cffi' backend, version '25.1.0', with support for 0x13 argon2 hashes
+2026-03-04 17:32:32 | DEBUG    | server.db.repositories.users:create:17 - User myroslavrepin created
+2026-03-04 17:32:32 | DEBUG    | server.app.api.v1.auth:signup_api:40 - User myroslavrepin created
+2026-03-04 17:32:32 | DEBUG    | server.core.jwt_service:set_cokies:103 - Cookies set
+2026-03-04 17:32:32 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:50050 - "POST /api/v1/auth/signup HTTP/1.1" 200
+2026-03-04 17:36:31 | DEBUG    | server.deps.auth_deps:get_current_user:44 - Access token is valid: jti='8e421097-de0d-4e03-a064-586a2328588f' iss=None sub='1' aud=None exp=datetime.datetime(2026, 3, 5, 0, 37, 32, 790107, tzinfo=TzInfo(0)) nbf=None iat=1772670752 type='access' csrf='' scopes=None fresh=False
+2026-03-04 17:36:31 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:50240 - "GET /api/v1/users/me HTTP/1.1" 200
+2026-03-04 17:36:47 | ERROR    | server.main:validation_exception_handler:72 - Validation error for PATCH http://localhost:8080/api/v1/users/me
+2026-03-04 17:36:47 | ERROR    | server.main:validation_exception_handler:73 - Request body: b'{\n  "username": "myroslav2",\n}'
+2026-03-04 17:36:47 | ERROR    | server.main:validation_exception_handler:74 - Validation errors: [{'type': 'json_invalid', 'loc': ('body', 27), 'msg': 'JSON decode error', 'input': {}, 'ctx': {'error': 'Illegal trailing comma before end of object'}}]
+2026-03-04 17:36:47 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:50247 - "PATCH /api/v1/users/me HTTP/1.1" 422
+2026-03-04 17:36:55 | DEBUG    | server.deps.auth_deps:get_current_user:44 - Access token is valid: jti='8e421097-de0d-4e03-a064-586a2328588f' iss=None sub='1' aud=None exp=datetime.datetime(2026, 3, 5, 0, 37, 32, 790107, tzinfo=TzInfo(0)) nbf=None iat=1772670752 type='access' csrf='' scopes=None fresh=False
+2026-03-04 17:36:55 | DEBUG    | server.app.api.v1.users:update_user:25 - Updating user 1
+2026-03-04 17:36:55 | DEBUG    | server.app.api.v1.users:update_user:26 - Received user_data model: {'username': 'myroslav2', 'email': None, 'password': None, 'is_deleted': None}
+2026-03-04 17:36:55 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:50261 - "PATCH /api/v1/users/me HTTP/1.1" 500
+2026-03-04 17:36:55 | ERROR    | uvicorn.protocols.http.h11_impl:run_asgi:415 - Exception in ASGI application
+
+Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               │     │   └ 4
+               │     └ 7
+               └ <function _main at 0x100f97060>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/multiprocessing/spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+           │    │          └ 4
+           │    └ <function BaseProcess._bootstrap at 0x100e914e0>
+           └ <SpawnProcess name='SpawnProcess-1' parent=13686 started>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    │    └ <function BaseProcess.run at 0x100e90a40>
+    └ <SpawnProcess name='SpawnProcess-1' parent=13686 started>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {'config': <uvicorn.config.Config object at 0x100e63230>, 'target': <bound method Server.run of <uvicorn.server.Server object...
+    │    │        │    │        └ <SpawnProcess name='SpawnProcess-1' parent=13686 started>
+    │    │        │    └ ()
+    │    │        └ <SpawnProcess name='SpawnProcess-1' parent=13686 started>
+    │    └ <function subprocess_started at 0x1014d8680>
+    └ <SpawnProcess name='SpawnProcess-1' parent=13686 started>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/uvicorn/_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    │              └ [<socket.socket fd=3, family=2, type=1, proto=0, laddr=('0.0.0.0', 8080)>]
+    └ <bound method Server.run of <uvicorn.server.Server object at 0x1014574d0>>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/uvicorn/server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+           │           │    │             │                      │    │      └ <function Config.get_loop_factory at 0x101472480>
+           │           │    │             │                      │    └ <uvicorn.config.Config object at 0x100e63230>
+           │           │    │             │                      └ <uvicorn.server.Server object at 0x1014574d0>
+           │           │    │             └ [<socket.socket fd=3, family=2, type=1, proto=0, laddr=('0.0.0.0', 8080)>]
+           │           │    └ <function Server.serve at 0x1014cf560>
+           │           └ <uvicorn.server.Server object at 0x1014574d0>
+           └ <function run at 0x100ff56c0>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           │      │   └ <coroutine object Server.serve at 0x100d9f680>
+           │      └ <function Runner.run at 0x10124cb80>
+           └ <asyncio.runners.Runner object at 0x101457cb0>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<Server.serve() running at /Users/myroslavrepin/Documents/Development/Projects/polly/.venv/l...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x10124a480>
+           │    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x101457cb0>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/base_events.py", line 712, in run_until_complete
+    self.run_forever()
+    │    └ <function BaseEventLoop.run_forever at 0x10124a3e0>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/base_events.py", line 683, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x10124c220>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/base_events.py", line 2050, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x1011d0e00>
+    └ <Handle Task.task_wakeup()>
+  File "/Users/myroslavrepin/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/asyncio/events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle Task.task_wakeup()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle Task.task_wakeup()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle Task.task_wakeup()>
+> File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/uvicorn/protocols/http/h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+                   └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x10154a270>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+                 │    │   │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+                 │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+                 │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+                 │    └ <fastapi.applications.FastAPI object at 0x101457b60>
+                 └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x10154a270>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+                           │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+                           │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+                           └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x109366270>
+          └ <fastapi.applications.FastAPI object at 0x101457b60>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+          │    │   │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x1094020c0>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <starlette.middleware.cors.CORSMiddleware object at 0x109366120>
+          └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x109366270>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/middleware/cors.py", line 95, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+          │    │               │      │        │                     └ Headers({'host': 'localhost:8080', 'connection': 'keep-alive', 'content-length': '29', 'sec-ch-ua-platform': '"macOS"', 'user...
+          │    │               │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x1094020c0>
+          │    │               │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+          │    │               └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <function CORSMiddleware.simple_response at 0x10776b560>
+          └ <starlette.middleware.cors.CORSMiddleware object at 0x109366120>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/middleware/cors.py", line 153, in simple_response
+    await self.app(scope, receive, send)
+          │    │   │      │        └ functools.partial(<bound method CORSMiddleware.send of <starlette.middleware.cors.CORSMiddleware object at 0x109366120>>, sen...
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x109365fd0>
+          └ <starlette.middleware.cors.CORSMiddleware object at 0x109366120>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+          │                            │    │    │     │      │        └ functools.partial(<bound method CORSMiddleware.send of <starlette.middleware.cors.CORSMiddleware object at 0x109366120>>, sen...
+          │                            │    │    │     │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+          │                            │    │    │     └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │                            │    │    └ <starlette.requests.Request object at 0x1093e3f00>
+          │                            │    └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x109365e80>
+          │                            └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x109365fd0>
+          └ <function wrap_app_handling_exceptions at 0x10731cf40>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x109402980>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x109365e80>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x109402980>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <fastapi.routing.APIRouter object at 0x1093b6b10>
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x109365e80>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x109402980>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <bound method Router.app of <fastapi.routing.APIRouter object at 0x1093b6b10>>
+          └ <fastapi.routing.APIRouter object at 0x1093b6b10>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+          │     │      │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x109402980>
+          │     │      │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+          │     │      └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │     └ <function Route.handle at 0x10731e840>
+          └ APIRoute(path='/api/v1/users/me', name='update_user', methods=['PATCH'])
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x109402980>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │    └ <function request_response.<locals>.app at 0x109401120>
+          └ APIRoute(path='/api/v1/users/me', name='update_user', methods=['PATCH'])
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+          │                            │    │        │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x109402980>
+          │                            │    │        │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+          │                            │    │        └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          │                            │    └ <starlette.requests.Request object at 0x1093e3ac0>
+          │                            └ <function request_response.<locals>.app.<locals>.app at 0x109582c00>
+          └ <function wrap_app_handling_exceptions at 0x10731cf40>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x1095825c0>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x109550d60>>
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8080), 'cl...
+          └ <function request_response.<locals>.app.<locals>.app at 0x109582c00>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 116, in app
+    response = await f(request)
+                     │ └ <starlette.requests.Request object at 0x1093e3ac0>
+                     └ <function get_request_handler.<locals>.app at 0x109401080>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 670, in app
+    raw_response = await run_endpoint_function(
+                         └ <function run_endpoint_function at 0x107340c20>
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/fastapi/routing.py", line 324, in run_endpoint_function
+    return await dependant.call(**values)
+                 │         │      └ {'db': <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x10955d590>, 'jwt_decoded': {'valid': True, 'user_id': '1', 'p...
+                 │         └ <function update_user at 0x1093d3ec0>
+                 └ Dependant(path_params=[], query_params=[], header_params=[], cookie_params=[], body_params=[ModelField(field_info=Body(Pydant...
+
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/server/app/api/v1/users.py", line 28, in update_user
+    update_data = user_data.model_dump(exclude_unset=True, exclude_none="yes")
+                  │         └ <function BaseModel.model_dump at 0x106b71080>
+                  └ UpdateUser(username='myroslav2', email=None, password=None, is_deleted=None)
+
+  File "/Users/myroslavrepin/Documents/Development/Projects/polly/.venv/lib/python3.13/site-packages/pydantic/main.py", line 464, in model_dump
+    return self.__pydantic_serializer__.to_python(
+           │    │                       └ <method 'to_python' of 'pydantic_core._pydantic_core.SchemaSerializer' objects>
+           │    └ SchemaSerializer(serializer=Model(
+           │          ModelSerializer {
+           │              class: Py(
+           │                  0x000000089789b810,
+           │              ),
+           │            ...
+           └ UpdateUser(username='myroslav2', email=None, password=None, is_deleted=None)
+
+TypeError: argument 'exclude_none': 'str' object cannot be converted to 'PyBool'
+2026-03-04 17:37:56 | INFO     | uvicorn.server:shutdown:272 - Shutting down
+2026-03-04 17:37:56 | INFO     | uvicorn.lifespan.on:shutdown:67 - Waiting for application shutdown.
+2026-03-04 17:37:56 | INFO     | uvicorn.lifespan.on:shutdown:76 - Application shutdown complete.
+2026-03-04 17:37:56 | INFO     | uvicorn.server:_serve:102 - Finished server process [13688]
+2026-03-04 17:37:56 | INFO     | uvicorn.server:_serve:92 - Started server process [13915]
+2026-03-04 17:37:56 | INFO     | uvicorn.lifespan.on:startup:48 - Waiting for application startup.
+2026-03-04 17:37:56 | INFO     | uvicorn.lifespan.on:startup:62 - Application startup complete.
+2026-03-04 17:38:03 | DEBUG    | server.deps.auth_deps:get_current_user:52 - Access token is invalid, attempting refresh: Signature has expired
+2026-03-04 17:38:03 | DEBUG    | server.deps.auth_deps:get_current_user:59 - Refresh token is valid: jti='c6baa6d9-bcd3-4ddb-99fb-ff5d065679ff' iss=None sub='1' aud=None exp=datetime.datetime(2026, 3, 25, 0, 32, 32, 791165, tzinfo=TzInfo(0)) nbf=None iat=1772670752 type='refresh' csrf='' scopes=None fresh=False
+2026-03-04 17:38:03 | DEBUG    | server.deps.auth_deps:get_current_user:61 - Generated new access token
+2026-03-04 17:38:03 | DEBUG    | server.deps.auth_deps:get_current_user:68 - Cookies set
+2026-03-04 17:38:03 | DEBUG    | server.app.api.v1.users:update_user:25 - Updating user 1
+2026-03-04 17:38:03 | DEBUG    | server.app.api.v1.users:update_user:26 - Received user_data model: {'username': 'myroslav2', 'email': None, 'password': None, 'is_deleted': None}
+2026-03-04 17:38:03 | DEBUG    | server.app.api.v1.users:update_user:34 - Updating user with data: {'username': 'myroslav2'}
+2026-03-04 17:38:05 | DEBUG    | server.db.repositories.users:update:41 - User 1 updated
+2026-03-04 17:38:05 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:50329 - "PATCH /api/v1/users/me HTTP/1.1" 200
+2026-03-04 17:38:17 | DEBUG    | server.deps.auth_deps:get_current_user:44 - Access token is valid: jti='70831c19-c816-4428-9792-ce58c20e9e81' iss=None sub='1' aud=None exp=datetime.datetime(2026, 3, 5, 0, 43, 3, 458862, tzinfo=TzInfo(0)) nbf=None iat=1772671083 type='access' csrf='' scopes=None fresh=False
+2026-03-04 17:38:17 | DEBUG    | server.app.api.v1.users:update_user:25 - Updating user 1
+2026-03-04 17:38:17 | DEBUG    | server.app.api.v1.users:update_user:26 - Received user_data model: {'username': 'myroslavrepin', 'email': None, 'password': None, 'is_deleted': None}
+2026-03-04 17:38:17 | DEBUG    | server.app.api.v1.users:update_user:34 - Updating user with data: {'username': 'myroslavrepin'}
+2026-03-04 17:38:18 | DEBUG    | server.db.repositories.users:update:41 - User 1 updated
+2026-03-04 17:38:18 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:50353 - "PATCH /api/v1/users/me HTTP/1.1" 200
+2026-03-04 17:38:26 | DEBUG    | server.deps.auth_deps:get_current_user:44 - Access token is valid: jti='70831c19-c816-4428-9792-ce58c20e9e81' iss=None sub='1' aud=None exp=datetime.datetime(2026, 3, 5, 0, 43, 3, 458862, tzinfo=TzInfo(0)) nbf=None iat=1772671083 type='access' csrf='' scopes=None fresh=False
+2026-03-04 17:38:26 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:50360 - "GET /api/v1/auth/verify HTTP/1.1" 200
+2026-03-04 17:38:28 | DEBUG    | server.deps.auth_deps:get_current_user:44 - Access token is valid: jti='70831c19-c816-4428-9792-ce58c20e9e81' iss=None sub='1' aud=None exp=datetime.datetime(2026, 3, 5, 0, 43, 3, 458862, tzinfo=TzInfo(0)) nbf=None iat=1772671083 type='access' csrf='' scopes=None fresh=False
+2026-03-04 17:38:28 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:50360 - "GET /api/v1/auth/verify HTTP/1.1" 200
+2026-03-04 17:38:29 | DEBUG    | server.deps.auth_deps:get_current_user:44 - Access token is valid: jti='70831c19-c816-4428-9792-ce58c20e9e81' iss=None sub='1' aud=None exp=datetime.datetime(2026, 3, 5, 0, 43, 3, 458862, tzinfo=TzInfo(0)) nbf=None iat=1772671083 type='access' csrf='' scopes=None fresh=False
+2026-03-04 17:38:29 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:50360 - "GET /api/v1/auth/verify HTTP/1.1" 200
+2026-03-04 17:38:40 | DEBUG    | server.app.api.v1.auth:login_api:78 - Login attempt for: user@example.com
+2026-03-04 17:38:40 | WARNING  | server.app.api.v1.auth:login_api:90 - User not found: user@example.com
+2026-03-04 17:38:40 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:50364 - "POST /api/v1/auth/login HTTP/1.1" 404
+2026-03-04 17:39:03 | DEBUG    | server.app.api.v1.auth:login_api:78 - Login attempt for: myroslavrepin@gmail.com
+2026-03-04 17:39:03 | DEBUG    | server.app.api.v1.auth:login_api:101 - User found: myroslavrepin, verifying password
+2026-03-04 17:39:03 | DEBUG    | passlib.handlers.argon2:_load_backend_mixin:715 - detected 'argon2_cffi' backend, version '25.1.0', with support for 0x13 argon2 hashes
+2026-03-04 17:39:03 | DEBUG    | server.app.api.v1.auth:login_api:104 - Password verification result: True
+2026-03-04 17:39:03 | DEBUG    | server.core.jwt_service:set_cokies:103 - Cookies set
+2026-03-04 17:39:03 | INFO     | uvicorn.protocols.http.h11_impl:send:480 - 127.0.0.1:50371 - "POST /api/v1/auth/login HTTP/1.1" 200
